@@ -12,7 +12,7 @@
 
 ## 特性
 
-- 17 种内置艺术风格
+- 26 种内置艺术风格
 - 浏览器本地处理，保护图片隐私
 - 相同随机种子可得到完全一致的结果
 - 支持 Web Worker，避免高分辨率图片阻塞界面
@@ -89,25 +89,38 @@ renderer.terminate()
 
 ## 内置风格
 
-| 标识                 | 中文名称 | 特点                         |
-| -------------------- | -------- | ---------------------------- |
-| `watercolor`         | 自然水彩 | 通透颜料、柔和晕染、纸张纹理 |
-| `watercolor-journal` | 水彩手账 | 水彩配合自然钢笔轮廓         |
-| `oil-paint`          | 经典油画 | 多尺度方向笔触和画布纹理     |
-| `fragmented-oil`     | 碎边油画 | 油画基础上的干笔破碎边缘     |
-| `impressionism`      | 印象派   | 明亮松散的色彩笔触           |
-| `ink-wash`           | 水墨     | 柔和灰阶、留白和淡墨层次     |
-| `colored-pencil`     | 彩色铅笔 | 保留原色的铅笔纹理           |
-| `pencil-sketch`      | 铅笔素描 | 纸白、石墨明暗和清晰线条     |
-| `anime`              | 动漫     | 干净色块与克制轮廓           |
-| `comic`              | 漫画     | 墨线、网点和鲜明色彩         |
-| `film`               | 电影胶片 | 温润高光、细颗粒和自然暗角   |
-| `retro`              | 复古相纸 | 褪色黑位和暖色纸感           |
-| `cyberpunk`          | 赛博霓虹 | 青紫色调、辉光和色差         |
-| `dreamy`             | 柔光梦境 | 粉彩、柔焦和高光辉光         |
-| `pixel-art`          | 像素艺术 | 复古像素块和游戏调色板       |
-| `poster`             | 平面海报 | 高对比色块和平面视觉         |
-| `low-poly`           | 低多边形 | 边缘感知三角网格与平面色块   |
+以下效果均使用同一张原图生成（`seed: 42`，`intensity: 1`）：
+
+![示例原图](docs/images/source.jpg)
+
+| 效果                                                   | 标识                 | 中文名称   | 特点                         |
+| ------------------------------------------------------ | -------------------- | ---------- | ---------------------------- |
+| ![自然水彩](docs/images/styles/watercolor.png)         | `watercolor`         | 自然水彩   | 通透颜料、柔和晕染、纸张纹理 |
+| ![水彩手账](docs/images/styles/watercolor-journal.png) | `watercolor-journal` | 水彩手账   | 水彩配合自然钢笔轮廓         |
+| ![经典油画](docs/images/styles/oil-paint.png)          | `oil-paint`          | 经典油画   | 多尺度方向笔触和画布纹理     |
+| ![碎边油画](docs/images/styles/fragmented-oil.png)     | `fragmented-oil`     | 碎边油画   | 油画基础上的干笔破碎边缘     |
+| ![印象派](docs/images/styles/impressionism.png)        | `impressionism`      | 印象派     | 明亮松散的色彩笔触           |
+| ![水墨](docs/images/styles/ink-wash.png)               | `ink-wash`           | 水墨       | 柔和灰阶、留白和淡墨层次     |
+| ![彩色铅笔](docs/images/styles/colored-pencil.png)     | `colored-pencil`     | 彩色铅笔   | 保留原色的铅笔纹理           |
+| ![铅笔素描](docs/images/styles/pencil-sketch.png)      | `pencil-sketch`      | 铅笔素描   | 纸白、石墨明暗和清晰线条     |
+| ![动漫](docs/images/styles/anime.png)                  | `anime`              | 动漫       | 干净色块与克制轮廓           |
+| ![漫画](docs/images/styles/comic.png)                  | `comic`              | 漫画       | 墨线、网点和鲜明色彩         |
+| ![电影胶片](docs/images/styles/film.png)               | `film`               | 电影胶片   | 温润高光、细颗粒和自然暗角   |
+| ![复古相纸](docs/images/styles/retro.png)              | `retro`              | 复古相纸   | 褪色黑位和暖色纸感           |
+| ![赛博霓虹](docs/images/styles/cyberpunk.png)          | `cyberpunk`          | 赛博霓虹   | 青紫色调、辉光和色差         |
+| ![柔光梦境](docs/images/styles/dreamy.png)             | `dreamy`             | 柔光梦境   | 粉彩、柔焦和高光辉光         |
+| ![像素艺术](docs/images/styles/pixel-art.png)          | `pixel-art`          | 像素艺术   | 复古像素块和游戏调色板       |
+| ![平面海报](docs/images/styles/poster.png)             | `poster`             | 平面海报   | 高对比色块和平面视觉         |
+| ![低多边形](docs/images/styles/low-poly.png)           | `low-poly`           | 低多边形   | 边缘感知三角网格与平面色块   |
+| ![木刻版画](docs/images/styles/woodcut.png)            | `woodcut`            | 木刻版画   | 黑白刻痕与手工刀口木纹       |
+| ![蓝晒印相](docs/images/styles/cyanotype.png)          | `cyanotype`          | 蓝晒印相   | 普鲁士蓝单色与药液斑驳       |
+| ![等高线地图](docs/images/styles/topographic.png)      | `topographic`        | 等高线地图 | 以亮度为海拔的分层测绘地图   |
+| ![彩绘玻璃](docs/images/styles/stained-glass.png)      | `stained-glass`      | 彩绘玻璃   | 高饱和玻璃块与深色铅条       |
+| ![双色套印](docs/images/styles/risograph.png)          | `risograph`          | 双色套印   | 荧光双色网点与轻微套印错位   |
+| ![磁带失真](docs/images/styles/vhs.png)                | `vhs`                | 磁带失真   | 行错位色度、扫描线与跟踪噪带 |
+| ![热成像](docs/images/styles/thermal.png)              | `thermal`            | 热成像     | 温度色带映射与传感器噪点     |
+| ![点彩派](docs/images/styles/pointillism.png)          | `pointillism`        | 点彩派     | 彩色圆点聚集与视觉混合       |
+| ![工程蓝图](docs/images/styles/blueprint.png)          | `blueprint`          | 工程蓝图   | 蓝底网格与白色测绘轮廓线     |
 
 可以读取 `STYLE_CATALOG` 构建风格选择器，不需要自己维护名称和说明。
 
@@ -134,7 +147,7 @@ const result = await engine.render(file, {
 
 ## 自定义处理管线
 
-内置 pipeline 步骤包括：`soften`、`posterize`、`color`、`grain`、`outline`、`fragment-edge`、`palette` 和 `low-poly`。`low-poly` 可传 `vertices`（顶点数）和 `edgeBias`（边缘采样比例）调节网格密度。
+内置 pipeline 步骤包括：`soften`、`posterize`、`color`、`grain`、`outline`、`fragment-edge`、`palette`、`low-poly`、`woodcut`、`cyanotype`、`topographic`、`stained-glass`、`risograph`、`vhs`、`thermal`、`pointillism` 和 `blueprint`。其中 `low-poly` 可传 `vertices` / `edgeBias`，`woodcut` 可传 `detail`，`cyanotype` 可传 `exposure`，`topographic` 可传 `levels`，`stained-glass` 可传 `cells`，`risograph` 可传 `registration` / `screen`，`vhs` 可传 `tracking` / `bleed`，`thermal` 可传 `noise`，`pointillism` 可传 `density` / `size`，`blueprint` 可传 `grid` 调节各自效果。
 
 ```ts
 import { renderFrame } from '@typeofnan/artify-js'

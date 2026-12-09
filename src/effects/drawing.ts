@@ -23,14 +23,32 @@ export function pencilSketch(frame: Frame, radius = 4): Frame {
       inverted.data[index + 2] =
         255 - gray.data[index]!
   const softened = boxBlur(inverted, radius)
-  const edges = sobel(gray, 0.72, true)
+  const edges = sobel(gray, 0.95, true)
+  // sobel(invert=true) 是白底黑线；取 3×3 邻域最小值把细碎边缘连成连续笔迹。
+  const thickened = cloneFrame(edges)
+  for (let y = 0; y < frame.height; y += 1)
+    for (let x = 0; x < frame.width; x += 1) {
+      let darkest = 255
+      for (let oy = -1; oy <= 1; oy += 1)
+        for (let ox = -1; ox <= 1; ox += 1) {
+          const sx = Math.min(frame.width - 1, Math.max(0, x + ox)),
+            sy = Math.min(frame.height - 1, Math.max(0, y + oy))
+          darkest = Math.min(darkest, edges.data[(sy * frame.width + sx) * 4]!)
+        }
+      thickened.data[(y * frame.width + x) * 4] =
+        thickened.data[(y * frame.width + x) * 4 + 1] =
+        thickened.data[(y * frame.width + x) * 4 + 2] =
+          darkest
+    }
   const output = cloneFrame(gray)
   for (let index = 0; index < output.data.length; index += 4) {
     const dodge = Math.min(
       255,
       (gray.data[index]! * 255) / Math.max(1, 255 - softened.data[index]!),
     )
-    const value = clampByte(dodge * 0.78 + edges.data[index]! * 0.22)
+    const line = dodge * 0.58 + thickened.data[index]! * 0.42
+    // 拉开纸白与石墨的对比，避免整幅图灰蒙蒙。
+    const value = clampByte((line - 100) * 1.35 + 100)
     output.data[index] = output.data[index + 1] = output.data[index + 2] = value
   }
   return output
@@ -51,9 +69,10 @@ export function crossHatch(frame: Frame, seed = 0, amount = 0.3): Frame {
           frame.data[index + 1]! * 0.587 +
           frame.data[index + 2]! * 0.114) /
         255
-      const first = (x + y + phase) % 5 === 0
-      const second = (x - y + phase + 70) % 7 === 0
-      const ink = first || (second && luminance < 0.58) ? (1 - luminance) * amount : 0
+      const first = (x + y + phase) % 6 < 2
+      const second = (x - y + phase + 70) % 9 < 2
+      const ink =
+        (first && luminance < 0.82) || (second && luminance < 0.58) ? (1 - luminance) * amount : 0
       for (let channel = 0; channel < 3; channel += 1)
         output.data[index + channel] = clampByte(frame.data[index + channel]! * (1 - ink))
     }

@@ -19,6 +19,15 @@ export type StyleName =
   | 'pixel-art'
   | 'poster'
   | 'low-poly'
+  | 'woodcut'
+  | 'cyanotype'
+  | 'topographic'
+  | 'stained-glass'
+  | 'risograph'
+  | 'vhs'
+  | 'thermal'
+  | 'pointillism'
+  | 'blueprint'
 /** 自定义处理管线中的单个步骤。除 `name` 外的字段会作为滤镜参数传入。 */
 export interface PipelineStep {
   name: string

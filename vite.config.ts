@@ -1,9 +1,10 @@
 import { defineConfig } from 'vite'
 import dts from 'vite-plugin-dts'
+import tailwindcss from '@tailwindcss/vite'
 
 export default defineConfig({
   base: './',
-  plugins: [dts({ include: ['src'] })],
+  plugins: [dts({ include: ['src'] }), tailwindcss()],
   build: {
     lib: {
       entry: {

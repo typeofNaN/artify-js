@@ -3,15 +3,21 @@ import { clamp, clampByte } from '../core/math'
 import { boxBlur } from '../filters/blur'
 
 export function bloom(frame: Frame, amount = 0.5): Frame {
-  const blurred = boxBlur(frame, 2),
+  const blurred = boxBlur(frame, 3),
     output = cloneFrame(frame),
     strength = clamp(amount)
   for (let index = 0; index < output.data.length; index += 4) {
-    const light = Math.max(frame.data[index]!, frame.data[index + 1]!, frame.data[index + 2]!) / 255
-    for (let channel = 0; channel < 3; channel += 1)
+    const luminance =
+      frame.data[index]! * 0.299 + frame.data[index + 1]! * 0.587 + frame.data[index + 2]! * 0.114
+    // 只让真正的高光溢出，且以「向白光混合」代替直接叠加，避免亮部被压成纯白。
+    const highlight = Math.max(0, Math.min(1, (luminance - 160) / 95))
+    const glow = highlight * strength * 0.34
+    for (let channel = 0; channel < 3; channel += 1) {
+      const base = frame.data[index + channel]!
       output.data[index + channel] = clampByte(
-        frame.data[index + channel]! + blurred.data[index + channel]! * light * strength * 0.45,
+        base + (255 - base) * glow * 0.6 + blurred.data[index + channel]! * glow * 0.08,
       )
+    }
   }
   return output
 }

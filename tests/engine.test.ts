@@ -58,7 +58,7 @@ describe('palette and foundational filters', () => {
 })
 
 describe('style pipelines', () => {
-  it('exposes all seventeen approved styles', () => {
+  it('exposes all twenty-six approved styles', () => {
     expect(STYLE_CATALOG.map((style) => style.name)).toEqual([
       'watercolor',
       'watercolor-journal',
@@ -77,6 +77,15 @@ describe('style pipelines', () => {
       'pixel-art',
       'poster',
       'low-poly',
+      'woodcut',
+      'cyanotype',
+      'topographic',
+      'stained-glass',
+      'risograph',
+      'vhs',
+      'thermal',
+      'pointillism',
+      'blueprint',
     ])
   })
 
