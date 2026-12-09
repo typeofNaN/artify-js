@@ -5,6 +5,7 @@ import { analogArtifacts } from '../effects/analog'
 import { channelShift, fragmented, grain, vignette } from '../effects/basic'
 import { crossHatch, pencilSketch } from '../effects/drawing'
 import { inkWatercolor, oilPaint, watercolor } from '../effects/painting'
+import { lowPoly } from '../effects/lowpoly'
 import { preparePigment } from '../effects/pigment'
 import { painterlyRender } from '../effects/painterly'
 import { bilateralFilter } from '../filters/bilateral'
@@ -266,6 +267,13 @@ export const STYLE_CATALOG: readonly StyleDefinition[] = [
         adjustColor(bilateralFilter(frame, 1, 38), { contrast: 1.18, saturation: 1.12 }),
         6,
       ),
+  },
+  {
+    name: 'low-poly',
+    label: '低多边形',
+    category: 'graphic',
+    description: '边缘感知三角网格与平面色块',
+    apply: (frame, seed) => lowPoly(frame, { seed }),
   },
 ]
 

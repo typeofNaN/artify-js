@@ -12,7 +12,7 @@
 
 ## 特性
 
-- 16 种内置艺术风格
+- 17 种内置艺术风格
 - 浏览器本地处理，保护图片隐私
 - 相同随机种子可得到完全一致的结果
 - 支持 Web Worker，避免高分辨率图片阻塞界面
@@ -107,6 +107,7 @@ renderer.terminate()
 | `dreamy`             | 柔光梦境 | 粉彩、柔焦和高光辉光         |
 | `pixel-art`          | 像素艺术 | 复古像素块和游戏调色板       |
 | `poster`             | 平面海报 | 高对比色块和平面视觉         |
+| `low-poly`           | 低多边形 | 边缘感知三角网格与平面色块   |
 
 可以读取 `STYLE_CATALOG` 构建风格选择器，不需要自己维护名称和说明。
 
@@ -133,7 +134,7 @@ const result = await engine.render(file, {
 
 ## 自定义处理管线
 
-内置 pipeline 步骤包括：`soften`、`posterize`、`color`、`grain`、`outline`、`fragment-edge` 和 `palette`。
+内置 pipeline 步骤包括：`soften`、`posterize`、`color`、`grain`、`outline`、`fragment-edge`、`palette` 和 `low-poly`。`low-poly` 可传 `vertices`（顶点数）和 `edgeBias`（边缘采样比例）调节网格密度。
 
 ```ts
 import { renderFrame } from '@typeofnan/artify-js'
@@ -193,6 +194,6 @@ pnpm typecheck
 pnpm build
 ```
 
-项目借鉴了 [Ovilia/sunglass](https://github.com/Ovilia/sunglass) 展示的调色板映射思路，但所有源码均为独立实现，并扩展为完整的艺术化处理引擎。
+项目借鉴了 [Ovilia/sunglass](https://github.com/Ovilia/sunglass) 展示的调色板映射思路，以及 [Ovilia/Polyvia](https://github.com/Ovilia/Polyvia) 的 low-poly 算法思路（边缘引导采样 + Delaunay 三角剖分 + 重心取色），但所有源码均为独立实现，并扩展为完整的艺术化处理引擎。
 
 MIT © 2026 typeofnan

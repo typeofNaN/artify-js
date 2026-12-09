@@ -64,7 +64,7 @@ describe('public API', () => {
   })
 
   it('exports its catalog and typed errors', () => {
-    expect(STYLE_CATALOG).toHaveLength(16)
+    expect(STYLE_CATALOG).toHaveLength(17)
     expect(new ArtifyError('DECODE_FAILED', 'bad').code).toBe('DECODE_FAILED')
   })
 

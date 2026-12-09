@@ -1,5 +1,6 @@
 import { mapPalette } from '../color/palette'
 import { fragmented, grain } from '../effects/basic'
+import { lowPoly } from '../effects/lowpoly'
 import { boxBlur } from '../filters/blur'
 import { adjustColor } from '../filters/color'
 import { posterize } from '../filters/posterize'
@@ -35,4 +36,15 @@ registerFilter('palette', (frame, options) =>
     (options.colors as readonly string[]) ?? ['#fff', '#999', '#555', '#222'],
     options.colorSpace === 'hsl' ? 'hsl' : 'rgb',
   ),
+)
+registerFilter('low-poly', (frame, options, context) =>
+  lowPoly(frame, {
+    seed: context.seed,
+    ...(options.vertices === undefined
+      ? {}
+      : { vertexCount: numberOption(options.vertices, 600, 'vertices') }),
+    ...(options.edgeBias === undefined
+      ? {}
+      : { edgeBias: numberOption(options.edgeBias, 0.92, 'edgeBias') }),
+  }),
 )

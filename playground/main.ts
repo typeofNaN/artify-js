@@ -3,7 +3,7 @@ import './style.css'
 
 const app = document.querySelector<HTMLElement>('#app')!
 app.innerHTML = `
-  <header><span class="eyebrow">LOCAL IMAGE LAB</span><h1>把照片，变成一幅作品。</h1><p>16 种本地艺术风格。图片不上传，没有 AI 费用。</p></header>
+  <header><span class="eyebrow">LOCAL IMAGE LAB</span><h1>把照片，变成一幅作品。</h1><p>17 种本地艺术风格。图片不上传，没有 AI 费用。</p></header>
   <section class="workspace">
     <div class="toolbar">
       <label class="upload"><input id="file" type="file" accept="image/*"><span>选择图片</span></label>
